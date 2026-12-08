@@ -223,7 +223,8 @@ public class SecurityConfig {
                 configuration.setAllowedOrigins(
                                 List.of(
                                                 "http://localhost:4200",
-                                                "https://rutaexpress-duoc.netlify.app"));
+                                                "https://rutaexpress-duoc.netlify.app",
+                                                "https://54-235-154-100.sslip.io"));
 
                 configuration.setAllowedMethods(
                                 List.of(

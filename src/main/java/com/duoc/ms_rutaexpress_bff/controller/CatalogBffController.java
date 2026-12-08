@@ -26,14 +26,21 @@ public class CatalogBffController {
     public ResponseEntity<Object> listarServicios(
         @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader) {
         HttpHeaders headers = crearHeaders(authHeader);
-        return restTemplate.exchange(catalogUrl + "/services", HttpMethod.GET, new HttpEntity<>(headers), Object.class);
+        ResponseEntity<Object> response = restTemplate.exchange(
+            catalogUrl + "/services", HttpMethod.GET,
+            new HttpEntity<>(headers), Object.class);
+        return ResponseEntity.status(response.getStatusCode())
+            .body(response.getBody());
     }
 
     @PostMapping("/services")
     public ResponseEntity<Object> crearServicio(@RequestBody Object body,
         @RequestHeader(value = HttpHeaders.AUTHORIZATION, required = false) String authHeader) {
         HttpHeaders headers = crearHeaders(authHeader);
-        return restTemplate.postForEntity(catalogUrl + "/services", new HttpEntity<>(body, headers), Object.class);
+        ResponseEntity<Object> response = restTemplate.postForEntity(
+            catalogUrl + "/services", new HttpEntity<>(body, headers), Object.class);
+        return ResponseEntity.status(response.getStatusCode())
+            .body(response.getBody());
     }
 
     private HttpHeaders crearHeaders(String authHeader) {

@@ -94,24 +94,28 @@ public ResponseEntity<Object> listarEnvios(
                 + correo
         );
 
-        return restTemplate.exchange(
+        ResponseEntity<Object> response = restTemplate.exchange(
                 uri,
                 HttpMethod.GET,
                 entity,
                 Object.class
         );
+        return ResponseEntity.status(response.getStatusCode())
+                .body(response.getBody());
     }
 
     /*
      * Admin / Despachador:
      * reciben todos los envíos.
      */
-    return restTemplate.exchange(
+    ResponseEntity<Object> response = restTemplate.exchange(
             shipmentsUrl,
             HttpMethod.GET,
             entity,
             Object.class
     );
+    return ResponseEntity.status(response.getStatusCode())
+            .body(response.getBody());
 }
 
 
@@ -162,11 +166,13 @@ public ResponseEntity<Object> listarEnvios(
                         headers
                 );
 
-        return restTemplate.postForEntity(
+        ResponseEntity<Object> response = restTemplate.postForEntity(
                 shipmentsUrl,
                 entity,
                 Object.class
         );
+        return ResponseEntity.status(response.getStatusCode())
+                .body(response.getBody());
     }
 
 
@@ -306,12 +312,14 @@ public ResponseEntity<Object> listarEnvios(
                         headers
                 );
 
-        return restTemplate.exchange(
+        ResponseEntity<Object> response = restTemplate.exchange(
                 url,
                 HttpMethod.PUT,
                 entity,
                 Object.class
         );
+        return ResponseEntity.status(response.getStatusCode())
+                .body(response.getBody());
     }
 
 
